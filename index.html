@@ -42,7 +42,15 @@
   .badge{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(6px 8px 0 rgba(42,29,20,.18))}
   section{padding:64px 0}
   .eyebrow{font-family:Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mtn);font-size:15px;margin:0 0 6px}
-  .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px;margin-top:28px}
+  .books{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:28px}
+  /* .book.wide = double-width card. Use it on ONE book while the count is odd (7 books = 8 slots = full 4x2 grid). Remove it when book #8 is added. */
+  .book.wide{grid-column:span 2;flex-direction:row}
+  .book.wide{background:linear-gradient(90deg,var(--sky) 0 54%,#fff 54%)}
+  .book.wide img{width:46%;align-self:center;margin:24px 4%;border:3px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink)}
+  .book.wide .body{justify-content:center;border-left:3px solid var(--ink)}
+  .book.wide .cta{margin-top:8px}
+  @media (max-width:1000px){.books{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.books{grid-template-columns:1fr}.book.wide{grid-column:auto;flex-direction:column;background:#fff}.book.wide img{width:100%;margin:0;border:0;border-bottom:3px solid var(--ink);border-radius:0;box-shadow:none}.book.wide .body{border-left:0}.book.wide .cta{margin-top:auto}}
   .book{background:#fff;border:3px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
   .book img{width:100%;display:block;border-bottom:3px solid var(--ink)}
   .book .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -158,22 +166,22 @@
       </article>
 
       <article class="book">
-        <img src="the-pack.jpg" alt="The Pack coloring book cover with four real dogs in a flower garden">
-        <div class="body">
-          <span class="meta">Detailed coloring book · 8.5 × 11 · $9.99</span>
-          <h3>The Pack</h3>
-          <p>25 pages starring my four real dogs, Orko, Django, Xena and Copper, drawn from photos: portraits, naps, zoomies and backyard chaos.</p>
-          <div class="cta"><span class="soon">Coming soon to Amazon</span></div>
-        </div>
-      </article>
-
-      <article class="book">
         <img src="vintage-vanity.jpg" alt="Vintage Vanity coloring book cover with Art Deco perfume bottles, pearls and jewels">
         <div class="body">
           <span class="meta">Detailed coloring book · 8.5 × 11 · $12.99</span>
           <h3>Vintage Vanity</h3>
           <p>50 elegant Art Deco and Victorian designs: perfume bottles, jewelry boxes, tiaras, pearls, big faceted gems and a couple of very fancy cats.</p>
           <div class="cta"><a class="btn" href="https://www.amazon.com/dp/B0HT5Y18TF" target="_blank" rel="noopener">Buy on Amazon</a></div>
+        </div>
+      </article>
+
+      <article class="book wide">
+        <img src="the-pack.jpg" alt="The Pack coloring book cover with four real dogs in a flower garden">
+        <div class="body">
+          <span class="meta">Detailed coloring book · 8.5 × 11 · $9.99</span>
+          <h3>The Pack</h3>
+          <p>25 pages starring my four real dogs, Orko, Django, Xena and Copper, drawn from photos: portraits, naps, zoomies and backyard chaos.</p>
+          <div class="cta"><span class="soon">Coming soon to Amazon</span></div>
         </div>
       </article>
 
