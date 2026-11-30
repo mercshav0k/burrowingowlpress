@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://burrowingowlpress.com/sitemap.xml
