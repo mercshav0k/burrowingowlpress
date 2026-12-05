@@ -268,5 +268,46 @@
   © 2026 Burrowing Owl Press · Ryan O'Hara · Las Cruces, New Mexico
 </footer>
 
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (params.get('utm_campaign') !== 'pack-week-dec06') return;
+  const source = params.get('utm_source');
+  const dog = params.get('utm_content');
+  const qa = source === 'qa' && dog === 'check';
+  if (!qa && (!['facebook', 'pinterest'].includes(source) || !['orko', 'django'].includes(dog))) return;
+  const start = Date.parse('2026-12-06T00:00:00-07:00');
+  const end = Date.parse('2026-12-13T00:00:00-07:00');
+  const recorded = new Set();
+
+  function count(event) {
+    if ((!qa && (Date.now() < start || Date.now() >= end)) || recorded.has(event)) return;
+    recorded.add(event);
+    // Metricool reports page paths. Give each placement and action its own row.
+    const reportPath = '/campaign/pack-week-dec06/' + source + '/' + dog + '/' + event;
+    const beacon = new URL('https://tracker.metricool.com/c3po.jpg');
+    beacon.searchParams.set('hash', '1b3191a978d8ac0d24408a1d46e057ff');
+    beacon.searchParams.set('u', location.origin + reportPath);
+    fetch(beacon, {mode: 'no-cors', credentials: 'omit', keepalive: true, referrerPolicy: 'no-referrer'}).catch(() => {});
+  }
+
+  function countVisibleLanding() {
+    if (document.visibilityState === 'visible' && !document.prerendering) count('visit');
+  }
+  countVisibleLanding();
+  document.addEventListener('visibilitychange', countVisibleLanding);
+  document.addEventListener('prerenderingchange', countVisibleLanding);
+
+  function countBookClick(event) {
+    if (!event.isTrusted || (event.type === 'auxclick' && event.button !== 1)) return;
+    const link = event.target.closest?.('a[href]');
+    if (link?.href !== 'https://www.amazon.com/dp/B0HT97JLR3') return;
+    countVisibleLanding();
+    count('book-click');
+  }
+  document.addEventListener('click', countBookClick, true);
+  document.addEventListener('auxclick', countBookClick, true);
+})();
+</script>
 </body>
 </html>
