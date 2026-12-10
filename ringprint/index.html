@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ringprint | Burrowing Owl Press</title>
 <link rel="canonical" href="https://burrowingowlpress.com/ringprint/">
-<meta name="description" content="Ringprint turns a 5-30 second recording of a voice you love into a circular artwork shaped by the sound.">
+<meta name="description" content="Ringprint turns a 5-30 second recording of a voice you love into full-color art, a printable coloring page and a reveal video. Founding 10: $29.">
 <style>
 :root{--bg:#121014;--panel:#1c1920;--ink:#f4efe6;--muted:#b8afa3;--gold:#d9a85b;--line:#2e2a33;--err:#ff8a7a}
 *{box-sizing:border-box}
@@ -70,9 +70,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 <section class="hero">
   <div>
     <div class="eyebrow">Ringprint by Burrowing Owl Press</div>
-    <h1>Turn a voice or song you love into art.</h1>
-    <p class="lead">A hello, a laugh, a song you know by heart. Ringprint turns a short recording into a circular print shaped by the sound.</p>
-    <a class="btn" href="#waitlist">Join the Ringprint waitlist</a>
+    <h1>Turn a voice you love into art.</h1>
+    <p class="lead">A laugh you know anywhere. A phrase you can still hear. Ringprint turns a short voice recording into full-color art, a printable coloring page and a reveal video.</p>
+    <a class="btn" href="#order">Order a Founding 10 Ringprint &middot; $29</a>
   </div>
   <figure class="art">
     <img src="ringprint-fur-elise-color.jpg" width="900" height="1080" alt="Full-color Ringprint of Beethoven's Für Elise: soft lavender and deep blue rings around a small center flower." onerror="this.outerHTML='<div class=ph>[Für Elise - color art goes here]</div>'">
@@ -124,9 +124,24 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
   </div>
 </section>
 
+<section class="signup" id="order">
+  <div class="eyebrow">Founding 10</div>
+  <h2>Order your Ringprint.</h2>
+  <p>$29 total for the first ten paid orders. A digital download only; nothing is shipped. Voice recordings only for now (no music).</p>
+  <div class="steps" style="border-top:0;padding:10px 0 0;text-align:left">
+    <div class="step"><b>1 &middot; Pay</b><p>Check out securely with Stripe.</p></div>
+    <div class="step"><b>2 &middot; Upload</b><p>Send a 5&ndash;30 second clip on our order form, using the same email you paid with.</p></div>
+    <div class="step"><b>3 &middot; Receive</b><p>We email your art, printable coloring page and reveal video as attachments within 3 business days of confirmed payment and our email accepting your recording.</p></div>
+  </div>
+  <p style="font-size:15px;color:var(--muted)">Please read the <a href="terms.html">Terms, Privacy &amp; Refunds</a> before you pay. Paying means you agree to them.</p>
+  <a class="btn" href="https://buy.stripe.com/bJefZh0QW0Ma0mm9HucAo00">Pay $29 with Stripe</a>
+  <p style="margin-top:14px">Already paid? <a href="https://tally.so/r/zEYdXq">Upload your recording</a></p>
+  <p class="err" style="color:var(--muted)">Send only recordings where everyone you hear has given permission. Never send your only copy; keep a backup. If it's irreplaceable, tell us on the form and we'll review it with care. The demos on this page use instrumental music to show how the art appears. <a href="terms.html">Terms, Privacy &amp; Refunds</a></p>
+</section>
+
 <section class="signup" id="waitlist">
-  <h2>Join the Ringprint waitlist.</h2>
-  <p>Leave your email for launch updates. You can join without uploading audio.</p>
+  <h2>Not ready yet? Join the waitlist.</h2>
+  <p>Leave your email for Ringprint news. You can join without uploading audio.</p>
   <form id="f" action="https://app.kit.com/forms/10247897/subscriptions" method="post" novalidate>
     <label for="email">Email address</label>
     <div class="row">
@@ -161,7 +176,7 @@ document.getElementById('f').addEventListener('submit', async function(e){
     var data = await res.json().catch(function(){ return {}; });
     if (res.ok && data.status === 'success') {
       form.hidden = true;
-      st.textContent = "You're on the Ringprint waitlist! We'll email you first when Ringprint opens.";
+      st.textContent = "You're on the Ringprint waitlist! We'll email you Ringprint news.";
     } else {
       st.textContent = 'Something went wrong. Please try again.';
     }
