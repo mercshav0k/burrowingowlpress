@@ -196,5 +196,41 @@ document.querySelectorAll('.tabs button').forEach(function(b){
   });
 });
 </script>
+<script>
+(() => {
+  // One visible landing and at most one checkout click per page load.
+  // Only send fixed reporting paths, never query strings or order details.
+  if (location.origin !== 'https://burrowingowlpress.com') return;
+  const params = new URLSearchParams(location.search);
+  const fromPost = params.get('utm_campaign') === 'ringprint_founding10_dec11'
+    && params.get('utm_source') === 'facebook'
+    && params.get('utm_medium') === 'organic_social'
+    && params.get('utm_content') === 'beethoven_print';
+  const qa = params.get('utm_source') === 'qa' && params.get('utm_content') === 'check';
+  const bucket = qa ? 'qa' : fromPost ? 'facebook/beethoven_print' : 'other';
+  const recorded = new Set();
+  function count(action) {
+    if (recorded.has(action) || document.visibilityState !== 'visible' || document.prerendering) return;
+    recorded.add(action);
+    const beacon = new URL('https://tracker.metricool.com/c3po.jpg');
+    beacon.searchParams.set('hash', '1b3191a978d8ac0d24408a1d46e057ff');
+    beacon.searchParams.set('u', location.origin + '/campaign/ringprint/' + bucket + '/' + action);
+    fetch(beacon, {mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer', keepalive:true}).catch(() => {});
+  }
+  const landing = () => count('visit');
+  document.addEventListener('visibilitychange', landing);
+  document.addEventListener('prerenderingchange', landing);
+  function checkout(event) {
+    if (!event.isTrusted || (event.type === 'auxclick' && event.button !== 1)) return;
+    const link = event.target.closest?.('a[href]');
+    if (link?.origin !== 'https://buy.stripe.com') return;
+    landing();
+    count('checkout-click');
+  }
+  document.addEventListener('click', checkout, true);
+  document.addEventListener('auxclick', checkout, true);
+  landing();
+})();
+</script>
 </body>
 </html>
