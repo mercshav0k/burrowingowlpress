@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{max-width:1080px;padding:0 5%;margin:auto;background:#fff9ec;color:#29221e;font:18px/1.55 system-ui,sans-serif}
+header,footer{padding:24px 0;border-bottom:2px solid #342d24}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header a:first-child{font:bold clamp(19px,3vw,28px) Georgia;text-decoration:none;color:#35261c}
+a,summary{color:#874121;text-underline-offset:4px;cursor:pointer}
+main{display:grid;grid-template-columns:42% 1fr;gap:7%;margin:44px 0 0}
+img{width:100%;border-radius:6px;box-shadow:6px 7px #362920}
+h1,h2{font:normal clamp(38px,5vw,62px)/1.07 Georgia;margin:12px 0}
+h2{font-size:28px}
+small{color:#804021;letter-spacing:1.4px;font:bold 13px/1.6 system-ui;text-transform:uppercase}
+.buy{display:inline-block;color:white;background:#165147;font-weight:bold;padding:13px 22px;border-radius:8px;text-decoration:none}
+section{border-top:1px solid #cfbca0;margin:26px 0;padding-top:16px}
+.palette{display:flex}.palette span{height:22px;flex:1}
+.puzzle{font:bold 22px/1.6 monospace}
+footer{border-top:2px solid #342d24;border-bottom:0}
+@media(max-width:720px){main{display:block;margin-top:24px}img{display:block;max-width:200px;margin:0 auto 32px}header{font-size:15px}}
