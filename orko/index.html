@@ -124,6 +124,14 @@ footer{background:var(--ink);color:var(--cream);font-size:.95rem}
   .button{padding:13px 16px}.kicker{letter-spacing:.105em}
 }
 @media(max-width:355px){.frame{width:91%}nav{column-gap:12px;font-size:13px}.kicker{letter-spacing:.08em}}
+
+#short {background:var(--cream);padding:clamp(36px,5vw,65px) 0}
+.movie{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,296px);max-width:850px;align-items:center;gap:clamp(22px,6vw,75px)}
+.movie video{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:9/16;background:var(--green);object-fit:contain;border:4px solid var(--ink);border-radius:16px;box-shadow:7px 7px 0 var(--gold)}
+.movie h2{color:var(--green);margin:.4em 0}
+.movie details,.movie .music{font-size:14px;margin-top:1em}
+.movie summary{cursor:pointer;text-decoration:underline}
+@media(max-width:650px){.movie{grid-template-columns:1fr}.movie video{max-width:270px;justify-self:center}}
 </style>
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1b3191a978d8ac0d24408a1d46e057ff"})});</script>
 </head>
@@ -174,7 +182,20 @@ footer{background:var(--ink);color:var(--cream);font-size:.95rem}
           <div class="clue"><p class="count">02 / 02</p><p class="prompt">The owner has been located.</p><p>The raccoon is delighted. Orko would like a second opinion.</p></div>
         </div>
         <button type="button" class="button" aria-controls="pages caption" id="turn-page" hidden>Turn the page <span aria-hidden="true">→</span></button>
+        <p class="note"><a href="#short">Watch the 20-second film ↓</a></p>
       </div>
+    </div>
+  </section>
+  <section id="short" aria-labelledby="short-title">
+    <div class="frame movie">
+      <div>
+        <p class="kicker">Orko on the case &nbsp; / &nbsp; 20 seconds</p>
+        <h2 id="short-title">A suspicious number of stitches</h2>
+        <p>One detective. One couch. One extremely happy suspect.</p>
+        <p class="music">Music by Jason Shaw, “<a href="https://audionautix.com/free-music/Blues">Big Blues</a>” under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpt trimmed, volume adjusted and faded.</p>
+        <details><summary>Read the film description</summary><p>Orko follows a striped tail under the couch. The stitches give it away. The tail belongs to a grinning stuffed raccoon. Orko raises an eyebrow as the coloring pages stack into a book. Instrumental music plays throughout.</p></details>
+      </div>
+      <video controls playsinline preload="none" width="1080" height="1920" poster="cover.png" aria-label="Orko investigates the tail under the couch" src="under-the-couch.mp4"></video>
     </div>
   </section>
   <section id="edition" aria-labelledby="edition-title">
