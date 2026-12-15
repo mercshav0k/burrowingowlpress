@@ -59,72 +59,37 @@ input[aria-invalid=true]{border-color:var(--err)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font:14px system-ui,sans-serif;text-align:center}
 @media (max-width:760px){.grid3{grid-template-columns:1fr 1fr}.grid3 figure:last-child{grid-column:1/-1;width:50%;justify-self:center}.watch .player{order:-1}.hero,.compare,.watch{grid-template-columns:1fr;padding:32px 0;gap:24px}.steps{grid-template-columns:1fr}.compare .art{order:-1}}
 </style>
+<link rel="icon" href="/brand/favicon.png"><link rel="stylesheet" href="/brand/press.css">
 </head>
-<body>
-<div class="wrap">
-<header>
-  <a class="brand" href="https://burrowingowlpress.com/">Burrowing Owl Press</a>
-  <nav><a href="https://burrowingowlpress.com/#books">Books</a><a class="on" href="#" aria-current="page">Ringprint</a><a href="https://burrowingowlpress.com/#about">About</a></nav>
-</header>
+<body class="ring">
+<header class="mast"><div class="folio">
+<a class="imprint" href="/"><img src="/brand/standing-owl.svg" alt=""><span>Burrowing Owl Press<small>Las Cruces · New Mexico</small></span></a>
+<nav aria-label="Main"><a href="/#books">Books</a><a href="/ringprint/" aria-current="page">Ringprint</a><a href="/pets/">Pet Books</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></div></header><div class="wrap">
 
 <section class="hero">
   <div>
     <div class="eyebrow">Ringprint by Burrowing Owl Press</div>
     <h1>Turn a voice you love into art.</h1>
-    <p class="lead">A laugh you know anywhere. A phrase you can still hear. Ringprint turns a short voice recording into full-color art, a printable coloring page and a reveal video.</p>
-    <a class="btn" href="#order">Order a Founding 10 Ringprint &middot; $29</a>
+    <p class="lead">A laugh you know anywhere. A phrase you can still hear. Send 5–30 seconds of voice without music. We’ll email your artwork, printable coloring page and a video that draws the rings as the recording plays.</p>
+    <a class="btn" href="#order">Order a Founding 10 Ringprint &middot; $29</a><a class="listen" href="#watch">Hear the voice behind this print</a>
   </div>
-  <figure class="art">
-    <img src="ringprint-fur-elise-color.jpg" width="900" height="1080" alt="Full-color Ringprint of Beethoven's Für Elise: soft lavender and deep blue rings around a small center flower." onerror="this.outerHTML='<div class=ph>[Für Elise - color art goes here]</div>'">
-    <figcaption>Für Elise (Beethoven, 1810), in full color.</figcaption>
-  </figure>
+  <figure class="art"><img src="after-sunset.jpg" width="900" height="1080" alt="After Sunset. Violet rings surround a flower on a midnight background."><figcaption>After Sunset · Made from an eight-second synthetic voice sample</figcaption></figure>
 </section>
 
 <section class="steps">
   <div class="step"><b>1 · Record</b><p>Five to thirty seconds. A voicemail, a laugh, a bedtime "love you."</p></div>
   <div class="step"><b>2 · Transform</b><p>The recording's rhythm and pitch shape the rings.</p></div>
-  <div class="step"><b>3 · Treasure</b><p>Choose full-color artwork or a page you can color yourself.</p></div>
+  <div class="step"><b>3 · Treasure</b><p>Print the finished art, color your own copy or play the video.</p></div>
 </section>
 
 <section class="watch" id="watch">
-  <div>
-    <h2>How the rings take shape</h2>
-    <p>These music examples show how the reveal works. For your order, choose 5–30 seconds of speech without music, like a favorite voicemail or a wedding guestbook message. Get permission from everyone you hear.</p>
-    <p>Press play. The hand sweeps around the clock as the music plays, and every beat leaves its mark on the rings. Each song's key picks its colors.</p>
-  </div>
-  <div class="player">
-    <video id="clip" controls playsinline preload="metadata" poster="ringprint-fur-elise-color.jpg" aria-label="Für Elise Ringprint drawing itself as the music plays">
-      <source src="ringprint-fur-elise.mp4" type="video/mp4">
-    </video>
-    <div class="tabs" role="group" aria-label="Choose a song">
-      <button type="button" aria-pressed="true" data-v="ringprint-fur-elise.mp4" data-p="ringprint-fur-elise-color.jpg" data-n="Für Elise">Für Elise</button>
-      <button type="button" aria-pressed="false" data-v="ringprint-ode-to-joy.mp4" data-p="ringprint-ode-to-joy-color.jpg" data-n="Ode to Joy">Ode to Joy</button>
-      <button type="button" aria-pressed="false" data-v="ringprint-greensleeves.mp4" data-p="ringprint-greensleeves-color.jpg" data-n="Greensleeves">Greensleeves</button>
-    </div>
-  </div>
+<div><h2>Watch a voice take shape</h2>
+<p>Listen for the little pause after “it’s me.” The hand moves around the circle as the voice plays. Each mark along the outside records a sound in the clip.</p>
+<p>This sample uses a synthetic voice. Your Ringprint starts with your own recording, shared with permission from everyone you hear.</p>
+<details><summary>Read the recording</summary><p>Hey, it’s me. I just saw the sunset over the mountains, and I thought of you. I love you.</p></details></div>
+<div class="player"><video controls playsinline preload="metadata" poster="after-sunset.jpg" aria-label="After Sunset voice and Ringprint reveal"><source src="after-sunset.mp4" type="video/mp4"><track kind="captions" src="after-sunset.vtt" srclang="en" label="English"></video></div>
 </section>
-
-<section class="compare">
-  <div>
-    <h2>Same song, your colors.</h2>
-    <p>Every Ringprint also comes as a line-art page, with open spaces made for colored pencils and markers.</p>
-  </div>
-  <figure class="art">
-    <img src="ringprint-fur-elise-coloring.jpg" width="900" height="1080" alt="The same song as a black-and-white coloring page: clean wavy rings with open spaces to color." onerror="this.outerHTML='<div class=ph>[Für Elise - coloring page goes here]</div>'">
-    <figcaption>The same song, as a coloring page.</figcaption>
-  </figure>
-</section>
-
-<section class="gallery">
-  <h2>Every song leaves different rings.</h2>
-  <p>Three songs, three shapes, three palettes.</p>
-  <div class="grid3">
-    <figure><img src="ringprint-fur-elise-color.jpg" width="900" height="1080" loading="lazy" alt="Für Elise Ringprint in lavender and deep blue."><figcaption>Für Elise · Beethoven</figcaption></figure>
-    <figure><img src="ringprint-ode-to-joy-color.jpg" width="900" height="1080" loading="lazy" alt="Ode to Joy Ringprint in spring green and pale gold."><figcaption>Ode to Joy · Beethoven</figcaption></figure>
-    <figure><img src="ringprint-greensleeves-color.jpg" width="900" height="1080" loading="lazy" alt="Greensleeves Ringprint in deep wine and sunset orange."><figcaption>Greensleeves · Traditional</figcaption></figure>
-  </div>
-</section>
-
+<section class="compare"><div><h2>Color the memory yourself.</h2><p>Your printable page follows the same recording. We leave wider spaces between the lines so there’s room for your pencils.</p></div><figure class="art"><img src="after-sunset-coloring.jpg" alt="After Sunset printable coloring page with open rings around a flower" loading="lazy" width="900" height="1080"><figcaption>After Sunset · Coloring edition</figcaption></figure></section>
 <section class="signup" id="order">
   <div class="eyebrow">Founding 10</div>
   <h2>Order your Ringprint.</h2>
@@ -137,11 +102,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
   <p style="font-size:15px;color:var(--muted)">Please read the <a href="terms.html">Terms, Privacy &amp; Refunds</a> before you pay. Paying means you agree to them.</p>
   <a class="btn" href="https://buy.stripe.com/bJefZh0QW0Ma0mm9HucAo00">Pay $29 with Stripe</a>
   <p style="margin-top:14px">Already paid? <a href="https://tally.so/r/zEYdXq">Upload your recording</a></p>
-  <p class="err" style="color:var(--muted)">Send only recordings where everyone you hear has given permission. Never send your only copy; keep a backup. If it's irreplaceable, tell us on the form and we'll review it with care. The demos on this page use instrumental music to show how the art appears. <a href="terms.html">Terms, Privacy &amp; Refunds</a></p>
+  <p class="err" style="color:var(--muted)">Send only recordings where everyone you hear has given permission. Never send your only copy; keep a backup. If it's irreplaceable, tell us on the form and we'll review it with care. <a href="terms.html">Terms, Privacy &amp; Refunds</a></p>
 </section>
 
 <section class="signup" id="waitlist">
-  <h2>Not ready yet? Join the waitlist.</h2>
+  <h2>Prefer to hear about future editions?</h2>
   <p>Leave your email for Ringprint news. You can join without uploading audio.</p>
   <form id="f" action="https://app.kit.com/forms/10247897/subscriptions" method="post" novalidate>
     <label for="email">Email address</label>
@@ -177,7 +142,7 @@ document.getElementById('f').addEventListener('submit', async function(e){
     var data = await res.json().catch(function(){ return {}; });
     if (res.ok && data.status === 'success') {
       form.hidden = true;
-      st.textContent = "You're on the Ringprint waitlist! We'll email you Ringprint news.";
+      st.textContent = "You're on the Ringprint mailing list! We'll email you Ringprint news.";
     } else {
       st.textContent = 'Something went wrong. Please try again.';
     }
@@ -185,16 +150,6 @@ document.getElementById('f').addEventListener('submit', async function(e){
     st.textContent = 'Something went wrong. Please check your connection and try again.';
   }
   btn.disabled = false; btn.textContent = 'Join';
-});
-// "Watch it draw" song switcher
-document.querySelectorAll('.tabs button').forEach(function(b){
-  b.addEventListener('click', function(){
-    var v = document.getElementById('clip');
-    document.querySelectorAll('.tabs button').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-    v.pause(); v.poster = b.dataset.p; v.querySelector('source').src = b.dataset.v;
-    v.setAttribute('aria-label', b.dataset.n + ' Ringprint drawing itself as the music plays');
-    v.load(); v.play().catch(function(){});
-  });
 });
 </script>
 <script>

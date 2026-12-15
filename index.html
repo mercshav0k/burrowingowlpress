@@ -7,15 +7,15 @@
 <title>Burrowing Owl Press | Coloring Books &amp; Large-Print Puzzles</title>
 <link rel="canonical" href="https://burrowingowlpress.com/">
 <meta name="description" content="Coloring books and large-print puzzle books by Ryan O'Hara, made in Las Cruces, New Mexico: Farmhouse Friends, Desert Flash, Night Owl Bakery, The Pack, Vintage Vanity and more on Amazon.">
-<link rel="icon" href="favicon.png">
+
 <meta property="og:title" content="Burrowing Owl Press">
 <meta property="og:description" content="Coloring books and large-print puzzle books from Las Cruces, New Mexico: cozy farm animals, desert tattoo flash, owl bakers, real dogs and vintage jewels.">
 <meta property="og:url" content="https://burrowingowlpress.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://burrowingowlpress.com/owl-badge.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Old+Standard+TT:ital@0;1&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+
+
+
 <style>
   :root{
     --ink:#2A1D14; --sky:#F6E7C8; --paper:#FFFBF2; --sun:#E07A3F; --mtn:#9C5B3B;
@@ -96,15 +96,13 @@
 </style>
   <!-- Metricool website analytics (cookieless) -->
   <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1b3191a978d8ac0d24408a1d46e057ff"})});</script>
+<link rel="icon" href="/brand/favicon.png"><link rel="stylesheet" href="/brand/press.css">
 </head>
-<body>
+<body class="home">
 
-<header>
-  <div class="wrap">
-    <a href="#"><img src="logo.png" alt="Burrowing Owl Press"></a>
-    <nav><a href="#books">Books</a><a href="/ringprint/">Ringprint</a><a href="/pets/">Pet Books</a><a href="#videos">Videos</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  </div>
-</header>
+<header class="mast"><div class="folio">
+<a class="imprint" href="/"><img src="/brand/standing-owl.svg" alt=""><span>Burrowing Owl Press<small>Las Cruces · New Mexico</small></span></a>
+<nav aria-label="Main"><a href="/#books">Books</a><a href="/ringprint/">Ringprint</a><a href="/pets/">Pet Books</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></div></header>
 
 <div class="hero">
   <div class="wrap">
@@ -112,7 +110,7 @@
       <p class="eyebrow">Coloring &amp; activity books · Las Cruces, NM</p>
       <h1>Coloring books for <em>every kind</em> of afternoon.</h1>
       <p class="lede">Bold, easy pages when you want to unwind, richly detailed designs when you want something to sink into, and large-print puzzles for any age. Made for pencils, markers or gel pens.</p>
-      <p><a class="btn" href="#books">See the books</a></p>
+      <p><a class="btn" href="#books">See the books</a> &nbsp; <a class="field-link" href="#workshop">Custom gifts</a></p>
     </div>
     <img class="badge" src="owl-badge.png" alt="A burrowing owl standing on an open book in front of the desert sunset">
   </div>
@@ -121,10 +119,26 @@
 <!-- RULE: when a "Coming soon" book goes live on Amazon, replace its <span class="soon"> with
      <a class="btn" href="https://www.amazon.com/dp/ASIN" target="_blank" rel="noopener">Buy on Amazon</a>
      and make sure the price in its .meta line matches the Amazon listing. -->
+<section class="workshop" id="workshop" aria-labelledby="workshop-name">
+<div class="wrap">
+<h2 id="workshop-name">From the Press Workshop</h2>
+<p class="intro">Some things we make one at a time, especially for you.</p>
+<div class="spread">
+<article><a href="/ringprint/#watch" aria-label="Play the Ringprint example"><img src="/ringprint/after-sunset.jpg" alt="After Sunset, a Midnight Ringprint"></a>
+<div><h3>Ringprint</h3>
+<p>A familiar laugh. A voicemail you’ve kept for years. The way someone says your name.</p>
+<p>We turn a short voice recording into digital art, a coloring page and a video that draws the rings as you listen.</p>
+<p class="price-note">$29 · Digital files</p><a class="more" href="/ringprint/#watch">Watch a voice take shape</a></div></article>
+<article id="pets"><a href="/pets/" aria-label="Explore custom pet books"><img src="/the-pack.jpg" alt="The Pack, drawn from Ryan’s four dogs"></a>
+<div><h3>Custom Pet Books</h3>
+<p>Every dog has a story. Some of them involve missing pancakes.</p>
+<p>Send a few photos and tell us what your dog or cat gets up to. We’ll turn it into a coloring adventure you can print at home.</p>
+<p class="price-note">From $25 · Printable PDF</p><a class="more" href="/pets/">Start your pet’s story</a></div></article>
+</div></div></section>
 <section id="books">
   <div class="wrap">
     <p class="eyebrow">The bookshelf</p>
-    <h2>Books by Ryan O'Hara</h2>
+    <h2>Books by Ryan O'Hara</h2><a class="field-link" href="#videos">Watch the flip-throughs</a>
     <div class="books">
 
       <article class="book">
@@ -215,17 +229,7 @@
 
 <!-- The Pack plays from local media. For a YouTube promo, copy an iframe card
      and use its public video ID. Use class="video wide" for a 16:9 video. -->
-<section class="petpromo" id="pets">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">New · Custom books</p>
-      <h2>Your pet, the hero of their own coloring book.</h2>
-      <p>Send me a few photos of your dog or cat and I'll turn them into a custom story coloring book starring your pet. Three styles, 10 or 25 pages, ready in 5 business days. Starts at $25.</p>
-      <p><a class="btn" href="/pets/">Make your pet's book</a></p>
-    </div>
-    <img src="the-pack.jpg" alt="The Pack, a coloring book drawn from Ryan's own four dogs">
-  </div>
-</section>
+
 
 <section id="videos">
   <div class="wrap">
@@ -299,18 +303,7 @@
   </div>
 </section>
 
-<!-- Website-building side service. Phone is Ryan's Google Voice number. -->
-<section class="contact" id="websites" style="border-top:6px solid var(--ink);background:var(--sky)">
-<div class="wrap">
-<p class="eyebrow">Also from Ryan</p>
-<h2>Need a website for your business?</h2>
-<p>I build simple, affordable one-page websites for Las Cruces small businesses: your menu or services, hours, photos, a map, and buttons to call, order or book. $300. It lives at your own web address and connects to your Google listing.</p>
-<div class="links">
-<a class="btn" href="tel:+15752435969">Call or text 575-243-5969</a>
-<a class="btn ghost" href="mailto:ryan@burrowingowlpress.com?subject=Website%20for%20my%20business">Email Ryan</a>
-</div>
-</div>
-</section>
+
 
 <footer>
   © 2026 Burrowing Owl Press · Ryan O'Hara · Las Cruces, New Mexico

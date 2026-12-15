@@ -6,14 +6,14 @@
 <title>Custom Pet Coloring Book from Photos | Burrowing Owl Press</title>
 <link rel="canonical" href="https://burrowingowlpress.com/pets/">
 <meta name="description" content="Send photos of your dog or cat and get a custom story coloring book starring your pet. Hand-checked line art from Burrowing Owl Press in Las Cruces, NM.">
-<link rel="icon" href="/favicon.png">
+
 <meta property="og:title" content="Your Pet's Own Story Coloring Book">
 <meta property="og:description" content="Your pet, the hero of their own coloring book adventure. Made from your photos.">
 <meta property="og:url" content="https://burrowingowlpress.com/pets/">
 <meta property="og:image" content="https://burrowingowlpress.com/the-pack.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Old+Standard+TT:ital@0;1&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+
+
+
 <style>
   :root{--ink:#2A1D14;--sky:#F6E7C8;--paper:#FFFBF2;--sun:#E07A3F;--mtn:#9C5B3B;--mtn2:#7A4630}
   *{box-sizing:border-box}
@@ -44,12 +44,12 @@
   footer a{color:var(--sky)}
   @media (max-width:760px){header .wrap{flex-direction:column}nav a{margin:0 10px}.hero .wrap,.steps{grid-template-columns:1fr;text-align:center}}
 </style>
+<link rel="icon" href="/brand/favicon.png"><link rel="stylesheet" href="/brand/press.css">
 </head>
-<body>
-<header><div class="wrap">
-  <a href="/"><img src="/logo.png" alt="Burrowing Owl Press"></a>
-  <nav><a href="/#books">Books</a><a href="/ringprint/">Ringprint</a><a href="/pets/">Pet Books</a><a href="/#contact">Contact</a></nav>
-</div></header>
+<body class="pet">
+<header class="mast"><div class="folio">
+<a class="imprint" href="/"><img src="/brand/standing-owl.svg" alt=""><span>Burrowing Owl Press<small>Las Cruces · New Mexico</small></span></a>
+<nav aria-label="Main"><a href="/#books">Books</a><a href="/ringprint/">Ringprint</a><a href="/pets/" aria-current="page">Pet Books</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></div></header>
 
 <div class="hero"><div class="wrap">
   <div>
@@ -88,8 +88,12 @@
     <div class="card"><h3>Full Story</h3><p class="big" style="font-size:44px">$45</p><p>25 story pages + a cover with your pet's name</p></div>
   </div>
   <p>Printable PDF · ready in 5 business days · send 3–8 clear photos<br><strong>Printed paperback edition coming soon.</strong></p>
-  <p><strong>🎄 Order by Dec 15 for Christmas.</strong> Photos in by Dec 15 = your PDF by Dec 22.</p>
-  <p><a class="btn" href="mailto:ryan@burrowingowlpress.com?subject=Pet%20story%20coloring%20book&amp;body=Pet's%20name%3A%0AType%20(dog%2Fcat%2Fother)%3A%0AStyle%20(Bold%20%26%20Easy%20%2F%20Cozy%20Storybook%20%2F%20Detailed)%3A%0AMini%20(10)%20or%20Full%20(25)%3A%0AOne%20thing%20they%20love%3A%0A%0A(Attach%203-8%20photos)">Email me your pet's photos</a></p>
+  <p id="holiday" hidden><strong>Order by December 15 for Christmas.</strong> Send photos by December 15 for your PDF by December 22.</p>
+  <script>
+  const dateParts = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Denver",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  document.getElementById("holiday").hidden = dateParts.year+dateParts.month+dateParts.day > "20261215";
+  </script>
+  <p><a class="btn" href="mailto:ryan@burrowingowlpress.com?subject=Pet%20story%20coloring%20book&amp;body=Pet's%20name%3A%0AType%20(dog%2Fcat%2Fother)%3A%0AStyle%20(Bold%20%26%20Easy%20%2F%20Cozy%20Storybook%20%2F%20Detailed)%3A%0AMini%20(10)%20or%20Full%20(25)%3A%0AOne%20thing%20they%20love%3A%0A%0A(Attach%203-8%20photos)">Email me your pet's photos</a></p><p class="address">Or send your photos to <a href="mailto:ryan@burrowingowlpress.com">ryan@burrowingowlpress.com</a>.</p>
   <p style="font-size:16px">I'll reply within a day with a payment link. You don't pay anything until I confirm your photos will work.</p>
   <div class="gift">
     <h3>Give it as a gift</h3>
