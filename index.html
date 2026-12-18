@@ -95,7 +95,7 @@
   }
 </style>
   <!-- Metricool website analytics (cookieless) -->
-  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1b3191a978d8ac0d24408a1d46e057ff"})});</script>
+  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}if(!location.search)loadScript(function(){beTracker.t({hash:"1b3191a978d8ac0d24408a1d46e057ff"})});</script>
 <link rel="icon" href="/brand/favicon.png"><link rel="stylesheet" href="/brand/press.css">
 </head>
 <body class="home">
@@ -349,6 +349,188 @@
   document.addEventListener('click', countBookClick, true);
   document.addEventListener('auxclick', countBookClick, true);
 })();
+</script>
+<script>
+// attr-1217:begin tracker v4
+(() => {
+  // ATTR-1217 release round (r3 + Ryan's Dec 17 spec): cookieless, exact-match campaign counts (r2 rules unchanged) plus:
+  //  1. Home query visits that are NOT a recognized tag get one anonymous fixed-path pageview here,
+  //     because the home Metricool loader is gated off for any query string (be.js never sees a raw query).
+  //  2. The Ringprint Pay link gets a fixed allowlisted client_reference_id: the recognized tag's code,
+  //     ringprint_qa for HQ QA, otherwise ringprint_direct. Set at load and re-checked at interaction time.
+  // Sends only fixed report paths. It never reads or forwards the referrer, the raw
+  // query string, link URLs, form fields or customer text, and it never cancels,
+  // delays or blocks navigation or the address bar. The tag lives only in this page's own URL.
+  const BASE = 'https://burrowingowlpress.com';
+  const HASH = '1b3191a978d8ac0d24408a1d46e057ff';
+  const PAGES = new Map([['/', 'home'], ['/pets/', 'pets'], ['/ringprint/', 'ringprint']]);
+  const SOCIAL_SOURCES = ['facebook', 'instagram', 'youtube', 'tiktok'];
+  // Confirmed HQ ref codes. Exact, case-sensitive, fixed map. Any other value is ignored.
+  const REFS = new Map([
+    ['EXOTICS', 'exotics'], ['DOGGYSHOP', 'doggyshop'], ['PRIDEGROOM', 'pridegroom'],
+    ['BETTERLIFE', 'betterlife'], ['FLYER', 'flyer']
+  ]);
+  const ATTR_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref'];
+  const OUTBOUND_SOCIAL = ['instagram.com', 'facebook.com', 'threads.com', 'youtube.com', 'pinterest.com', 'tiktok.com'];
+  // Stripe client_reference_id codes: a fixed allowlist, never built from the URL. Format [A-Za-z0-9_-], max 200.
+  // Only Ringprint tags verified at r2 are mapped. No shop or qr code exists until a verified Ringprint source URL is supplied.
+  const PAY_URL = 'https://buy.stripe.com/bJefZh0QW0Ma0mm9HucAo00';
+  const QA_REFERENCE = 'ringprint_qa';
+  const DIRECT_REFERENCE = 'ringprint_direct';
+  const HEY_KIDDO_REFERENCES = new Map([
+    ['facebook', 'ringprint_heykiddo_facebook'], ['instagram', 'ringprint_heykiddo_instagram'],
+    ['youtube', 'ringprint_heykiddo_youtube'], ['tiktok', 'ringprint_heykiddo_tiktok']
+  ]);
+  const SAFE_REFERENCE = /^[A-Za-z0-9_-]{1,200}$/;
+  // Read by the legacy ringprint counter (which runs later) so one page load is never counted twice.
+  const state = {claimed: false};
+  try { globalThis.__attr1217 = state; } catch (_) {}
+
+  const visibleNow = () => document.visibilityState === 'visible' && !document.prerendering;
+
+  function ping(report) {
+    try {
+      const beacon = new URL('https://tracker.metricool.com/c3po.jpg');
+      beacon.searchParams.set('hash', HASH);
+      beacon.searchParams.set('u', report);
+      fetch(beacon, {mode: 'no-cors', credentials: 'omit', keepalive: true, referrerPolicy: 'no-referrer'}).catch(() => {});
+    } catch (_) {}
+  }
+
+  // Exact raw-attribute match only: an unknown, edited or already-tagged link is left alone.
+  // The original attribute stays in the HTML, so without JavaScript it is the ordinary link.
+  // Never cancels, delays or redirects navigation: it only sets the href before the browser follows it.
+  function tagPayLink(a, reference) {
+    try {
+      if (a && a.getAttribute && a.getAttribute('href') === PAY_URL) a.setAttribute('href', PAY_URL + '?client_reference_id=' + reference);
+    } catch (_) {}
+  }
+  function tagPayLinks(reference) {
+    try {
+      for (const a of document.querySelectorAll('a[href]')) tagPayLink(a, reference);
+    } catch (_) {}
+  }
+  function setupPayReference(reference) {
+    if (!SAFE_REFERENCE.test(reference)) return; // defence in depth: an invalid code leaves the plain link
+    tagPayLinks(reference);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => tagPayLinks(reference));
+    // Click time: re-check the link actually being used (covers re-rendered links and context-menu copies).
+    const atInteraction = event => {
+      try { tagPayLink(event.target && event.target.closest && event.target.closest('a[href]'), reference); } catch (_) {}
+    };
+    for (const type of ['pointerdown', 'click', 'auxclick', 'contextmenu']) document.addEventListener(type, atInteraction, true);
+  }
+
+  try {
+    const pageOf = path => {
+      let p = String(path).replace(/index\.html$/, '');
+      if (!p.endsWith('/')) p += '/';
+      return PAGES.get(p);
+    };
+    const page = pageOf(location.pathname);
+    const params = new URLSearchParams(location.search);
+    // Every attribution-looking key, in any letter case. Unknown or repeated ones make the input ambiguous.
+    const names = [...new Set(params.keys())].filter(k => /^(utm_|ref$)/i.test(k));
+    const one = k => (params.getAll(k).length === 1 ? params.get(k) : '');
+    const quarantined = params.getAll('utm_campaign').includes('meter-check');
+    const exact = names.every(k => ATTR_KEYS.includes(k) && params.getAll(k).length === 1);
+    let hit = null;
+    if (names.length && exact && page) {
+      const shape = names.slice().sort().join(',');
+      const campaign = one('utm_campaign');
+      const source = one('utm_source');
+      const medium = one('utm_medium');
+      const content = one('utm_content');
+      if (shape === 'utm_campaign,utm_medium,utm_source') {
+        if (campaign === 'meter-check' && source === 'qa' && medium === 'test') {
+          hit = {campaign, bucket: 'qa', qa: true, reference: QA_REFERENCE};
+        } else if (page === 'pets' && campaign === 'pet_books' && source === 'flyer' && medium === 'qr_code') {
+          hit = {campaign, bucket: 'flyer/qr_code'};
+        }
+      } else if (shape === 'ref') {
+        const code = page === 'pets' ? REFS.get(one('ref')) : undefined;
+        if (code) hit = {campaign: 'pets_ref', bucket: code};
+      } else if (shape === 'utm_campaign,utm_content,utm_medium,utm_source') {
+        if (campaign === 'ringprint_founding10' && SOCIAL_SOURCES.includes(source)
+            && medium === 'organic_social' && content === 'hey_kiddo') {
+          hit = {campaign, bucket: source + '/' + content, reference: HEY_KIDDO_REFERENCES.get(source)};
+        }
+      }
+    }
+    // Real traffic only counts on the live origin. HQ QA also works on previews.
+    if (hit && !hit.qa && location.origin !== BASE) hit = null;
+    // Claim the load (also for a malformed meter-check lookalike) so the legacy "other" bucket skips it.
+    state.claimed = !!hit || quarantined;
+
+    // Ringprint Pay link: recognized tag's code, else (unknown, missing, hostile, preview, lookalike) ringprint_direct.
+    if (page === 'ringprint') setupPayReference((hit && hit.reference) || DIRECT_REFERENCE);
+
+    // r3: home with a query string and no recognized tag. The head loader skipped be.js for this URL,
+    // so send exactly one anonymous, fixed-path homepage pageview. Tagged loads are counted once, as the tag.
+    if (!hit && !quarantined && page === 'home' && location.search && location.origin === BASE) {
+      let sent = false;
+      const pageview = () => {
+        if (sent || !visibleNow()) return;
+        sent = true;
+        ping(BASE + '/');
+      };
+      pageview();
+      document.addEventListener('visibilitychange', pageview);
+      document.addEventListener('prerenderingchange', pageview);
+      return;
+    }
+    if (!hit) return;
+
+    const reportBase = BASE + '/campaign/' + hit.campaign + '/' + hit.bucket + '/' + page + '/';
+    const recorded = new Set();
+
+    function count(event) {
+      if (recorded.has(event) || !visibleNow()) return;
+      recorded.add(event);
+      ping(reportBase + event);
+    }
+
+    // Clicks only. A landing on a product page is the visit event, not these.
+    function classify(href) {
+      let url;
+      try { url = new URL(href, location.href); } catch (_) { return ''; }
+      if (url.protocol === 'mailto:') return 'contact-click';
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+      if (url.origin === location.origin) {
+        const target = pageOf(url.pathname);
+        return (target === 'pets' || target === 'ringprint') && target !== page ? 'product-click-' + target : '';
+      }
+      const host = url.hostname.toLowerCase();
+      const is = domain => host === domain || host.endsWith('.' + domain);
+      if (is('amazon.com')) return 'outbound-amazon';
+      if (host === 'buy.stripe.com') return 'outbound-stripe';
+      if (is('tally.so')) return 'outbound-tally';
+      if (OUTBOUND_SOCIAL.some(is)) return 'outbound-social';
+      return 'outbound-other';
+    }
+
+    function landing() {
+      if (visibleNow()) count('visit');
+    }
+    landing();
+    document.addEventListener('visibilitychange', landing);
+    document.addEventListener('prerenderingchange', landing);
+
+    function onClick(event) {
+      try {
+        if (!event.isTrusted || (event.type === 'auxclick' && event.button !== 1)) return;
+        const link = event.target && event.target.closest && event.target.closest('a[href]');
+        const name = link ? classify(link.href) : '';
+        if (!name) return;
+        landing();
+        count(name);
+      } catch (_) {}
+    }
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onClick, true);
+  } catch (_) {}
+})();
+// attr-1217:end
 </script>
 </body>
 </html>
